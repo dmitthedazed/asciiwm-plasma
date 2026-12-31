@@ -1,49 +1,34 @@
 # Contributing
 
-Thanks for looking. Small pull requests about one thing are the easiest to merge. For something big, open an issue first so nobody works for nothing.
-
-## Try a change safely
-
-Install into a throwaway folder; your real setup is not touched:
+## Setup
 
 ```sh
-./setup.sh --prefix /tmp/awm-try
-/tmp/awm-try/start
+git clone https://github.com/dmitthedazed/asciiwm-plasma.git
+cd asciiwm-plasma
+cmake -B build -DCMAKE_INSTALL_PREFIX=~/.local
+cmake --build build -j$(nproc)
+ctest --test-dir build --output-on-failure
 ```
 
-Run the tests:
+The test runs all scenes at four sizes. It doesn't need Plasma.
 
-```sh
-/usr/bin/python3 -m unittest discover -s tests
-/usr/bin/python3 tests/headless/fly.py /tmp/awm-try/asciiwm            # tour, signs, recorder
-/usr/bin/python3 tests/headless/soak.py /tmp/awm-try/asciiwm           # leaks and crashes over many rounds
-/usr/bin/python3 tests/headless/check.py --jump /tmp/awm-try/asciiwm   # bar, settings, cards
-```
+## Rules of thumb
 
-The headless ones start a private desktop with its own home and a virtual mouse. They never click on yours.
+- Scenes keep their state in globals and call `exit` when memory runs out. Never link them into the plugin, they belong in the renderer process.
+- Keep `renderer/scenes/` as close to AsciiWm as possible, so that new scenes can be copied over. Changes there go under `#ifdef CELLS_ONLY`.
+- A scene has to keep its speed at any frame rate: use the real time or `tempo`.
+- Plasma keeps a loaded plugin in memory. After `cmake --install build` run `systemctl --user restart plasma-plasmashell`.
 
-## Where things are
+## Adding a scene from AsciiWm
 
-| | |
-| --- | --- |
-| `bin/awm`, `lib/awmlib.py` | the command and what everything shares |
-| `lib/tour.py`, `lib/record.py` | the camera path and the recorder |
-| `lib/widgets/` | one file per card; `kit.py` draws the frame |
-| `lib/eye/` | the scenes, in C |
-| `web/` | the same scenes as a [web page](https://euroysx.github.io/asciiwm/): `web/build.sh OUTDIR` |
-| `tools/media.sh` | films every picture in the README on a private desktop |
-| `widgets/bar.py` | the status bar |
-| `compositor/` | the compositor, in Rust |
-| `build/` | two small fixes to the libraries it uses |
+1. Copy its header from `lib/eye/` to `renderer/scenes/`, together with the changes to `scenes.h` and `ascii.h`.
+2. Add its name and accent color to `package/contents/ui/scenes.js`, and to one of the groups there.
+3. Put a preview into `package/contents/images/<name>.jpg`. The test finds the scene by this file.
 
-## A new scene
+## Translations
 
-A scene is one function that fills a grid of coloured characters each frame and knows where the pointer is. Copy a short one from `lib/eye/scenes.h`, add its name beside the others, then add it to `BACKDROPS` in `lib/awmlib.py` and `TRACKING` in `bin/awm`. Three rules: draw it yourself, make it react to the pointer, and let it come to rest when the pointer does, so it costs nothing while you work.
+Copy `po/uk.po` to `po/<language>.po` and translate it. The name and description of the wallpaper are in `package/metadata.json`.
 
-## A new card
+## Pull requests
 
-Copy `lib/widgets/stopwatch.py`. Register its name and size in `lib/awmlib.py` and its title in `lib/widget_tools.py`. A card only polls while it is open, says so when a reading is not available, and asks twice before it ends or deletes something.
-
-## Compositor changes
-
-The source is in `compositor/`; `./setup.sh --rebuild` builds what is there. It is a fork of [driftwm](https://github.com/malbiruk/driftwm), so a fix that would help its users too is worth sending there as well.
+Keep them small. In the description, say which Plasma version and monitor setup you tested on.

@@ -1,4 +1,0 @@
-{
-    "idleInhibitCommand": "~/.config/asciiwm/scripts/caffeine.sh",
-    "lockCommand": "~/.config/asciiwm/scripts/lock.sh"
-}

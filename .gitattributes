@@ -1,2 +1,0 @@
-# Unified diff context lines include a required leading space even on blank lines.
-build/*.patch -whitespace

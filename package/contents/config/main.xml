@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="Scene" type="String">
+      <label>The scene to show</label>
+      <default>dragon</default>
+    </entry>
+    <entry name="CharacterScale" type="Int">
+      <label>Size of the characters in percent</label>
+      <default>100</default>
+      <min>75</min>
+      <max>400</max>
+    </entry>
+    <entry name="FrameRate" type="Int">
+      <label>The most frames per second</label>
+      <default>45</default>
+      <min>10</min>
+      <max>60</max>
+    </entry>
+    <entry name="Span" type="Bool">
+      <label>Screens with the same settings show parts of one scene</label>
+      <default>true</default>
+    </entry>
+    <entry name="Everywhere" type="Bool">
+      <label>Follow the pointer over windows too, and rest when they hide the scene</label>
+      <default>true</default>
+    </entry>
+  </group>
+</kcfg>

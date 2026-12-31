@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Scenes:"
+msgstr "Сцени:"
+
+msgid "All"
+msgstr "Усі"
+
+msgid "Character size:"
+msgstr "Розмір символів:"
+
+msgid "Frames per second, at most:"
+msgstr "Кадрів за секунду, не більше:"
+
+msgid "Several screens:"
+msgstr "Кілька екранів:"
+
+msgid "Continue one scene across screens with the same settings"
+msgstr "Продовжувати одну сцену на екранах з однаковими налаштуваннями"
+
+msgid "Mouse:"
+msgstr "Миша:"
+
+msgid "Follow it over windows too, and pause when they hide the scene"
+msgstr "Стежити й над вікнами, а коли вони закривають сцену, зупинятися"
+
+msgid "Animals"
+msgstr "Тварини"
+
+msgid "Machines"
+msgstr "Машини"
+
+msgid "Magic"
+msgstr "Магія"
+
+msgid "Legends"
+msgstr "Легенди"
+
+msgid "Anime"
+msgstr "Аніме"
+
+msgid "Nature"
+msgstr "Природа"
+
+msgid "Cosmos"
+msgstr "Космос"
+
+msgid "Landmarks"
+msgstr "Місця"
+
+msgid "Fun"
+msgstr "Розваги"
+
+msgid "Art"
+msgstr "Мистецтво"

@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Scenes:"
+msgstr "Сцены:"
+
+msgid "All"
+msgstr "Все"
+
+msgid "Character size:"
+msgstr "Размер символов:"
+
+msgid "Frames per second, at most:"
+msgstr "Кадров в секунду, не больше:"
+
+msgid "Several screens:"
+msgstr "Несколько экранов:"
+
+msgid "Continue one scene across screens with the same settings"
+msgstr "Продолжать одну сцену на экранах с одинаковыми настройками"
+
+msgid "Mouse:"
+msgstr "Мышь:"
+
+msgid "Follow it over windows too, and pause when they hide the scene"
+msgstr "Следить и над окнами, а когда они закрывают сцену, останавливаться"
+
+msgid "Animals"
+msgstr "Животные"
+
+msgid "Machines"
+msgstr "Машины"
+
+msgid "Magic"
+msgstr "Магия"
+
+msgid "Legends"
+msgstr "Легенды"
+
+msgid "Anime"
+msgstr "Аниме"
+
+msgid "Nature"
+msgstr "Природа"
+
+msgid "Cosmos"
+msgstr "Космос"
+
+msgid "Landmarks"
+msgstr "Места"
+
+msgid "Fun"
+msgstr "Забавное"
+
+msgid "Art"
+msgstr "Искусство"

@@ -1,0 +1,29 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "dmitthedazed"
+            },
+            {
+                "Name": "Euroysx",
+                "Task": "Scenes, from AsciiWm",
+                "Task[ru]": "Сцены, из AsciiWm",
+                "Task[uk]": "Сцени, з AsciiWm"
+            }
+        ],
+        "Description": "Live scenes made of characters that watch your mouse",
+        "Description[ru]": "Живые сцены из символов, которые следят за мышью",
+        "Description[uk]": "Живі сцени із символів, які стежать за мишею",
+        "Icon": "preferences-desktop-wallpaper",
+        "Id": "io.github.dmitthedazed.asciiwm",
+        "License": "GPL-3.0-or-later",
+        "Name": "AsciiWm Scenes",
+        "Name[ru]": "Сцены AsciiWm",
+        "Name[uk]": "Сцени AsciiWm",
+        "Version": "1.0.0",
+        "Website": "https://github.com/dmitthedazed/asciiwm-plasma",
+        "BugReportUrl": "https://github.com/dmitthedazed/asciiwm-plasma/issues"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

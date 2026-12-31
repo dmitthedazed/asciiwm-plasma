@@ -1,15 +1,14 @@
-AsciiWm: an infinite canvas compositor that runs as a window of your desktop
+AsciiWm for Plasma: the backgrounds of AsciiWm as a wallpaper type for KDE Plasma
+Copyright (C) 2026 dmitthedazed
+
+The scenes in renderer/scenes/ and their pictures in package/contents/images/ come from
+AsciiWm - https://github.com/Euroysx/asciiwm
 Copyright (C) 2026 Euroysx
 
-The compositor in compositor/ is a modified version of
-driftwm - a trackpad-first infinite canvas Wayland compositor
-Copyright (C) 2026 Klim Kostiuk and contributors
-https://github.com/malbiruk/driftwm
-
-It was forked from version 0.24.0 (commit e4b705c27e03e0cab47a99dfeadfd37bc7b79fa4)
-in December 2026. It was renamed, and changed to run inside another desktop and to
-fly the camera differently. The git history of this repository shows every change:
-the unmodified source was imported first.
+They were taken from commit 3b57a389caa64022c0a83b9cbfa87c27491135f9 in December 2026, where they
+are in lib/eye/. Two files were changed: paint.h and ascii.h can be compiled with CELLS_ONLY, and
+then give the characters of a picture instead of its pixels. Everything else of AsciiWm was
+removed from this repository. Its git history shows every change.
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by

@@ -1,0 +1,34 @@
+name: Bug report
+description: The wallpaper doesn't show, looks wrong or behaves oddly
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you got. Name the scene. Screenshots help.
+    validations:
+      required: true
+
+  - type: input
+    id: system
+    attributes:
+      label: Distribution, Plasma and Qt version
+      description: System Settings → About this System
+      placeholder: Arch Linux, Plasma 6.8.4, Qt 6.12.1
+    validations:
+      required: true
+
+  - type: input
+    id: screens
+    attributes:
+      label: Monitors
+      description: Resolution, scale and position of each
+      placeholder: 2560x1440 at 100 %, 1080x1920 portrait on the right
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: "Optional: `journalctl --user -b | grep -i asciiwm`"
+      render: text
