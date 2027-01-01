@@ -66,7 +66,15 @@ static void render(struct slot *s) {
     float before_x = s->x, before_y = s->y;
     bool first = !s->valid;
     const float scale = 1 / fminf(w * .349f, h * .625f);
-    dmg[0] = GW, dmg[1] = GH, dmg[2] = -1, dmg[3] = -1;
+    /* T1/T4: reset dirty row bounds; EYE only renders the active region so the
+     * bbox sent by answer() is much smaller than the full frame on steady frames. */
+    {
+        int rows = (h + CH - 1) / CH;
+        dmg[0] = (w + CW - 1) / CW;
+        dmg[1] = rows;
+        dmg[2] = -1;
+        dmg[3] = -1;
+    }
     for (int j = 0; j < h; j += CH)
         for (int i = 0; i < w; i += CW) {
             float x = (i + CW * .5f - w * .5f) * scale, y = (j + CH * .5f - h * .5f) * scale;
