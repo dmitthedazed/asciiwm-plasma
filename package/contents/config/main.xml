@@ -28,5 +28,11 @@
       <label>Follow the pointer over windows too, and rest when they hide the scene</label>
       <default>true</default>
     </entry>
+    <entry name="AutoCycle" type="Int">
+      <label>Advance to the next scene automatically, in seconds (0 disables)</label>
+      <default>0</default>
+      <min>0</min>
+      <max>3600</max>
+    </entry>
   </group>
 </kcfg>

@@ -12,6 +12,7 @@ ColumnLayout {
     property string cfg_Scene
     property int cfg_CharacterScale
     property int cfg_FrameRate
+    property int cfg_AutoCycle
     property alias cfg_Everywhere: everywhere.checked
     property alias cfg_Span: span.checked
     property alias formLayout: form
@@ -51,6 +52,14 @@ ColumnLayout {
             stepSize: 5
             value: root.cfg_FrameRate
             onValueModified: root.cfg_FrameRate = value
+        }
+        QQC2.SpinBox {
+            Kirigami.FormData.label: root.tr("Auto-advance to the next scene every (seconds, 0 disables):")
+            from: 0
+            to: 3600
+            stepSize: 5
+            value: root.cfg_AutoCycle
+            onValueModified: root.cfg_AutoCycle = value
         }
         QQC2.CheckBox {
             id: span
