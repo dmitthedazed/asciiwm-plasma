@@ -59,11 +59,22 @@ static void render(struct slot *s) {
         cells_render(s);
         return;
     }
+    if (!s->cells)
+        return;
     int w = s->w, h = s->h;
     uint32_t *pixels = s->ptr;
     float before_x = s->x, before_y = s->y;
     bool first = !s->valid;
     const float scale = 1 / fminf(w * .349f, h * .625f);
+    /* T1/T4: reset dirty row bounds; EYE only renders the active region so the
+     * bbox sent by answer() is much smaller than the full frame on steady frames. */
+    {
+        int rows = (h + CH - 1) / CH;
+        dmg[0] = (w + CW - 1) / CW;
+        dmg[1] = rows;
+        dmg[2] = -1;
+        dmg[3] = -1;
+    }
     for (int j = 0; j < h; j += CH)
         for (int i = 0; i < w; i += CW) {
             float x = (i + CW * .5f - w * .5f) * scale, y = (j + CH * .5f - h * .5f) * scale;
@@ -124,6 +135,11 @@ static void render(struct slot *s) {
             int k = (int)(sat(density) * 14.9f + rough * .95f);
             int red = (int)fminf(R, 250), green = (int)fminf(G, 252), blue = (int)fminf(B, 252);
 #ifdef CELLS_ONLY
+            {
+                int _row = j / CH;
+                if (_row < dmg[1]) dmg[1] = _row;
+                if (_row > dmg[3]) dmg[3] = _row;
+            }
             s->cells[j / CH * ((w + CW - 1) / CW) + i / CW] =
                 (uint32_t)glyphs[k] << 24 | red << 16 | green << 8 | blue;
             continue;

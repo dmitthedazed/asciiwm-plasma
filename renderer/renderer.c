@@ -64,7 +64,9 @@ static bool answer(bool draw, bool moving) {
         f.pace = mode == EYE ? 16667 : pace;
         if (mode != EYE)
             from = cells;
-        if (first || mode == EYE)
+        /* T1: only the first frame is sent whole; afterwards send the dirty row
+         * range (dmg). EYE used to send every row every frame. */
+        if (first)
             f.count = rows;
         else if (dmg[3] >= dmg[1])
             f.first = dmg[1], f.count = dmg[3] - dmg[1] + 1;
@@ -100,12 +102,17 @@ int main(int argc, char **argv) {
                 return 2;
             free(sheet.cells);
             sheet = (struct slot){.w = w, .h = h};
-            sheet.cells = calloc((size_t)((w + CW - 1) / CW) * ((h + CH - 1) / CH), 4);
-            if (!sheet.cells)
-                return 1;
+            /* T2: only the EYE scene renders into sheet.cells; other scenes use the
+             * global cells buffer in ascii.h, so skip this allocation for them. */
+            if (mode == EYE) {
+                sheet.cells = calloc((size_t)((w + CW - 1) / CW) * ((h + CH - 1) / CH), 4);
+                if (!sheet.cells)
+                    return 1;
+            } else
+                sheet.cells = NULL;
             if (!answer(true, true))
                 return 0;
-        } else if (sheet.cells && sscanf(line, "P %f %f", &x, &y) == 2) {
+        } else if (sheet.w > 0 && sscanf(line, "P %f %f", &x, &y) == 2) {
             keep_time();
             bool moving = aim(sat(x), sat(y));
             if (!answer(moving, moving))

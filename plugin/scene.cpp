@@ -28,6 +28,10 @@ QSGTextureProvider *ImageSource::textureProvider() const {
 QSGNode *ImageSource::updatePaintNode(QSGNode *node, UpdatePaintNodeData *) {
     auto *provider = static_cast<Provider *>(textureProvider());
     if (!m_image.isNull() && (m_fresh || !provider->held)) {
+        /* T5: texture is recreated only on fresh frames (m_fresh gate), not on
+         * every render pass. True GPU-texture reuse for same-size content updates
+         * would require a QSGDynamicTexture subclass (public QSGTexture has no
+         * pixel-update API); deferred to avoid risky RHI-specific code here. */
         provider->held.reset(window()->createTextureFromImage(m_image));
         provider->held->setFiltering(QSGTexture::Nearest);
         m_fresh = false;

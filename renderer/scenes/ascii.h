@@ -29,24 +29,28 @@ static void init_cells(int w, int h) {
         exit(1);
     for (size_t i = 0; i < n; i++)
         grain[i] = rand1(i * 2654435761u + 77);
-    cairo_surface_t *s = cairo_image_surface_create(CAIRO_FORMAT_A8, CW, CH);
-    cairo_t *cr = cairo_create(s);
-    cairo_select_font_face(cr, "DejaVu Sans Mono", CAIRO_FONT_SLANT_NORMAL, CAIRO_FONT_WEIGHT_BOLD);
-    cairo_set_font_size(cr, 11);
-    for (int k = 0; k < NG; k++) {
-        cairo_set_operator(cr, CAIRO_OPERATOR_CLEAR);
-        cairo_paint(cr);
-        cairo_set_operator(cr, CAIRO_OPERATOR_OVER);
-        cairo_set_source_rgb(cr, 1, 1, 1);
-        cairo_move_to(cr, 0, 10);
-        cairo_show_text(cr, (char[]){k + 32, 0});
-        cairo_surface_flush(s);
-        for (int j = 0; j < CH; j++)
-            memcpy(font[k][j],
-                   cairo_image_surface_get_data(s) + j * cairo_image_surface_get_stride(s), CW);
+    static bool font_built = false;
+    if (!font_built) {
+        cairo_surface_t *s = cairo_image_surface_create(CAIRO_FORMAT_A8, CW, CH);
+        cairo_t *cr = cairo_create(s);
+        cairo_select_font_face(cr, "DejaVu Sans Mono", CAIRO_FONT_SLANT_NORMAL, CAIRO_FONT_WEIGHT_BOLD);
+        cairo_set_font_size(cr, 11);
+        for (int k = 0; k < NG; k++) {
+            cairo_set_operator(cr, CAIRO_OPERATOR_CLEAR);
+            cairo_paint(cr);
+            cairo_set_operator(cr, CAIRO_OPERATOR_OVER);
+            cairo_set_source_rgb(cr, 1, 1, 1);
+            cairo_move_to(cr, 0, 10);
+            cairo_show_text(cr, (char[]){k + 32, 0});
+            cairo_surface_flush(s);
+            for (int j = 0; j < CH; j++)
+                memcpy(font[k][j],
+                       cairo_image_surface_get_data(s) + j * cairo_image_surface_get_stride(s), CW);
+        }
+        cairo_destroy(cr);
+        cairo_surface_destroy(s);
+        font_built = true;
     }
-    cairo_destroy(cr);
-    cairo_surface_destroy(s);
 }
 static inline void cell(int i, int j, char ch, float r, float g, float b) {
     uint32_t key = (uint32_t)ch << 24 | ((uint32_t)(sat(r) * 255) & 0xfc) << 16 |
