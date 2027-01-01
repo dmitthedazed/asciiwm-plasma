@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import QtQuick
+import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 import "scenes.js" as Scenes
 
@@ -7,8 +8,33 @@ WallpaperItem {
     id: root
 
     readonly property string scene: root.configuration.Scene in Scenes.accents ? root.configuration.Scene : "dragon"
+    readonly property var sceneList: Object.keys(Scenes.accents)
+
+    function advanceScene() {
+        var i = sceneList.indexOf(scene);
+        if (i < 0) i = 0;
+        var next = (i + 1) % sceneList.length;
+        root.configuration.Scene = sceneList[next];
+        if (autoCycleTimer.running) autoCycleTimer.restart();
+    }
 
     accentColor: Scenes.accents[scene]
+
+    contextualActions: [
+        PlasmaCore.Action {
+            text: i18nd("plasma_wallpaper_io.github.dmitthedazed.asciiwm", "Next scene")
+            icon.name: "arrow-right"
+            onTriggered: root.advanceScene()
+        }
+    ]
+
+    Timer {
+        id: autoCycleTimer
+        interval: Math.max(1, root.configuration.AutoCycle || 0) * 1000
+        repeat: true
+        running: (root.configuration.AutoCycle || 0) > 0
+        onTriggered: root.advanceScene()
+    }
 
     // Seen until the first frame, and if the native part cannot run.
     Rectangle {
